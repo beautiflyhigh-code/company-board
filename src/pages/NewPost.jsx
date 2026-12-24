@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 import { useAuth } from '../context/AuthContext'
-import { LIMITS } from '../config'
-import { compressImage, kindOf } from '../lib/media'
-import { uploadToStorage, removeFromStorage } from '../lib/storage'
+import { removeFromStorage } from '../lib/storage'
+import { preparePicks, uploadPicks } from '../lib/upload'
 import { fetchLinkPreview } from '../lib/posts'
 import { findMentionedMembers } from '../lib/mentions'
 import { extractFirstUrl, formatBytes, friendlyError } from '../lib/format'
@@ -28,18 +27,15 @@ export default function NewPost() {
     if (!categoryId && writable.length) setCategoryId(String(writable.find((c) => c.name === '자유')?.id || writable[0].id))
   }, [writable, categoryId])
 
-  useEffect(() => () => files.forEach((f) => f.preview && URL.revokeObjectURL(f.preview)), [files])
+  // 미리보기 URL 은 화면을 떠날 때 한꺼번에 정리
+  const previews = useRef([])
+  useEffect(() => () => previews.current.forEach((u) => URL.revokeObjectURL(u)), [])
 
   const addFiles = (list) => {
-    setError(null)
-    const next = [...files]
-    for (const file of list) {
-      if (next.length >= LIMITS.maxFilesPerPost) { setError(`파일은 한 번에 ${LIMITS.maxFilesPerPost}개까지 올릴 수 있습니다.`); break }
-      const kind = kindOf(file)
-      if (kind !== 'image' && file.size > LIMITS.maxFileBytes) { setError(`"${file.name}" 은(는) 50MB를 넘어서 올릴 수 없습니다.`); continue }
-      next.push({ file, kind, preview: kind === 'file' ? null : URL.createObjectURL(file) })
-    }
-    setFiles(next)
+    const { picks, error } = preparePicks(list, files.length)
+    picks.forEach((p) => p.preview && previews.current.push(p.preview))
+    setError(error)
+    setFiles((prev) => [...prev, ...picks])
   }
 
   const removeFile = (i) => setFiles((list) => list.filter((_, idx) => idx !== i))
@@ -53,15 +49,7 @@ export default function NewPost() {
     const uploaded = []
     try {
       // 1) 파일 먼저 올리기 (사진은 줄여서)
-      for (let i = 0; i < files.length; i++) {
-        setProgress(`파일 올리는 중 ${i + 1}/${files.length}`)
-        const { file, kind } = files[i]
-        const c = kind === 'image' ? await compressImage(file) : { blob: file, type: file.type, name: file.name }
-        if (c.blob.size > LIMITS.maxFileBytes) throw new Error(`"${file.name}" 은(는) 줄여도 50MB를 넘습니다.`)
-        const path = await uploadToStorage(user.id, c.blob, c.name, c.type)
-        uploaded.push({ kind, storage_path: path, file_name: kind === 'file' ? file.name : c.name,
-          mime_type: c.type || null, size_bytes: c.blob.size, width: c.width || null, height: c.height || null, sort_order: i })
-      }
+      await uploadPicks(user.id, files, 0, setProgress, uploaded)
 
       // 2) 링크 미리보기
       setProgress('게시하는 중…')

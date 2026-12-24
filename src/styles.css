@@ -275,3 +275,8 @@ textarea { resize: vertical; line-height: 1.5; }
 .tabs.center { justify-content: center; padding: 20px 0 0; }
 .link-btn { color: var(--accent-dark); font-size: 14px; font-weight: 600; align-self: center; }
 .form-title { font-size: 17px; margin: 0 0 4px; text-align: center; }
+
+/* 수정 화면: 새로 추가한 파일 표시 */
+.pick-list li.added { outline: 2px solid var(--accent); outline-offset: -2px; }
+.new-badge { position: absolute; top: 4px; left: 4px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 8px; }
+.tool.disabled { opacity: .45; cursor: default; }
