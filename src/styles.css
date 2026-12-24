@@ -270,3 +270,8 @@ textarea { resize: vertical; line-height: 1.5; }
 .pick-list li.removed > :first-child { opacity: .25; filter: grayscale(1); }
 .pick-list li.removed::after { content: '뺄 예정'; position: absolute; inset: auto 0 40% 0; text-align: center; font-size: 12px; font-weight: 700; }
 .edited { color: var(--muted); }
+
+/* 로그인: 탭, 텍스트 버튼 */
+.tabs.center { justify-content: center; padding: 20px 0 0; }
+.link-btn { color: var(--accent-dark); font-size: 14px; font-weight: 600; align-self: center; }
+.form-title { font-size: 17px; margin: 0 0 4px; text-align: center; }

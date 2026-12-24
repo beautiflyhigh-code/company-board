@@ -4,6 +4,7 @@ import { APP_NAME } from './config'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import Layout from './components/Layout'
 import Login from './pages/Login'
+import ResetPassword from './pages/ResetPassword'
 import Feed from './pages/Feed'
 import NewPost from './pages/NewPost'
 import PostDetail from './pages/PostDetail'
@@ -30,9 +31,10 @@ function SetupNeeded() {
 }
 
 function Gate() {
-  const { session, profile, signOut } = useAuth()
+  const { session, profile, signOut, recovering } = useAuth()
   if (session === undefined || (session && profile === undefined)) return <div className="spinner page" />
   if (!session) return <Login />
+  if (recovering) return <ResetPassword />
   if (!profile) {
     return (
       <div className="login"><div className="login-card">

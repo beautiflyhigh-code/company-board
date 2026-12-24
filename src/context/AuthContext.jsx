@@ -9,11 +9,15 @@ export function AuthProvider({ children }) {
   const [members, setMembers] = useState([])
   const [categories, setCategories] = useState([])
   const [unread, setUnread] = useState(0)
+  const [recovering, setRecovering] = useState(false) // 비밀번호 재설정 링크로 들어온 상태
   const userId = session?.user?.id
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
-    const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s))
+    const { data } = supabase.auth.onAuthStateChange((event, s) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovering(true)
+      setSession(s)
+    })
     return () => data.subscription.unsubscribe()
   }, [])
 
@@ -83,6 +87,8 @@ export function AuthProvider({ children }) {
     refreshMembers,
     refreshCategories,
     refreshUnread,
+    recovering,
+    finishRecovery: () => setRecovering(false),
     signOut: () => supabase.auth.signOut(),
   }
 

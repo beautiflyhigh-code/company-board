@@ -26,6 +26,16 @@ export function friendlyError(err) {
   const msg = err?.message || String(err || '')
   if (/Database error saving new user|email domain not allowed/i.test(msg))
     return '회사 이메일로만 가입할 수 있습니다.'
+  if (/Invalid login credentials/i.test(msg))
+    return '이메일 또는 비밀번호가 올바르지 않습니다.'
+  if (/Email not confirmed/i.test(msg))
+    return '이메일 인증이 아직 안 됐습니다. 가입할 때 받은 메일의 링크를 먼저 눌러 주세요.'
+  if (/already registered|already been registered/i.test(msg))
+    return '이미 가입된 이메일입니다. 로그인하거나 비밀번호 찾기를 이용해 주세요.'
+  if (/Password should be at least|weak password/i.test(msg))
+    return '비밀번호가 너무 짧거나 쉽습니다. 8자 이상으로 더 어렵게 정해 주세요.'
+  if (/should be different from the old password/i.test(msg))
+    return '이전과 다른 비밀번호로 정해 주세요.'
   if (/rate limit|too many/i.test(msg))
     return '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.'
   if (/row-level security|permission denied/i.test(msg))
