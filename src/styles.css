@@ -280,3 +280,43 @@ textarea { resize: vertical; line-height: 1.5; }
 .pick-list li.added { outline: 2px solid var(--accent); outline-offset: -2px; }
 .new-badge { position: absolute; top: 4px; left: 4px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 8px; }
 .tool.disabled { opacity: .45; cursor: default; }
+
+/* ===== 24시간 소식 ===== */
+.stories-bar { display: flex; gap: 14px; overflow-x: auto; padding: 12px 14px 10px; background: var(--card); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.stories-bar::-webkit-scrollbar { display: none; }
+.story-bubble { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 68px; flex: none; }
+.story-bubble > span { font-size: 12px; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.story-ring { padding: 3px; border-radius: 50%; background: var(--grad); line-height: 0; }
+.story-ring.seen { background: var(--line); }
+.story-ring.none { background: transparent; }
+.story-ring .avatar { border: 3px solid var(--card); box-sizing: content-box; }
+.story-add { position: absolute; top: 46px; right: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 17px; font-weight: 700; line-height: 18px; border: 2px solid var(--card); }
+.stories-empty { align-self: center; color: var(--muted); font-size: 13px; margin: 0; }
+
+.story-overlay { position: fixed; inset: 0; z-index: 100; background: #000; display: flex; justify-content: center; }
+.story-stage { position: relative; width: 100%; max-width: 480px; height: 100%; display: flex; flex-direction: column; color: #fff; }
+.story-bars { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; gap: 3px; z-index: 3; }
+.story-bars span { flex: 1; height: 2.5px; background: rgba(255,255,255,.35); border-radius: 2px; overflow: hidden; }
+.story-bars i { display: block; height: 100%; background: #fff; }
+.story-top { position: absolute; top: 18px; left: 10px; right: 6px; display: flex; align-items: center; justify-content: space-between; z-index: 3; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.story-top.composer { top: 10px; }
+.story-who { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.story-who span { opacity: .75; font-size: 13px; }
+.story-actions { display: flex; }
+.story-icon { color: #fff; font-size: 20px; padding: 6px 10px; }
+.story-media { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.story-media img, .story-media video { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+.story-caption { position: absolute; left: 0; right: 0; bottom: 64px; margin: 0 16px; padding: 8px 12px; text-align: center; background: rgba(0,0,0,.45); border-radius: 10px; font-size: 15px; z-index: 3; pointer-events: none; }
+.story-viewers-btn { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: 600; padding: 8px 14px; background: rgba(255,255,255,.15); border-radius: 18px; z-index: 3; }
+.story-compose-bottom { padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+.story-compose-bottom input { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 22px; padding: 11px 16px; font-size: 15px; }
+.story-compose-bottom input::placeholder { color: rgba(255,255,255,.6); }
+.story-error { color: #ff8a8a; font-size: 13px; margin: 0; }
+.story-hint { color: rgba(255,255,255,.6); font-size: 12px; margin: 0; text-align: center; }
+.story-sheet { position: absolute; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: flex-end; z-index: 5; }
+.story-sheet-body { width: 100%; max-height: 60%; overflow-y: auto; background: var(--card); color: var(--text); border-radius: 14px 14px 0 0; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.story-sheet-body h3 { margin: 0; font-size: 16px; text-align: center; }
+.story-sheet-body ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.story-sheet-body li { display: flex; align-items: center; gap: 10px; }
+.story-sheet-body li div { flex: 1; display: flex; flex-direction: column; }
+.story-sheet-body li div small { color: var(--muted); }

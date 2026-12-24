@@ -3,6 +3,7 @@ import { supabase } from '../supabase'
 import { useAuth } from '../context/AuthContext'
 import { POST_SELECT } from '../lib/posts'
 import PostList from '../components/PostList'
+import StoriesBar from '../components/StoriesBar'
 
 export default function Feed() {
   const { categories, profile } = useAuth()
@@ -25,6 +26,7 @@ export default function Feed() {
       {!profile.department && (
         <Link to="/me?edit=1" className="banner">👋 프로필에 부서와 사진을 등록해 주세요 →</Link>
       )}
+      <StoriesBar />
       <div className="tabs" role="tablist">
         <button className={!categoryId ? 'on' : ''} onClick={() => setParams({})}>전체</button>
         {categories.map((c) => (
